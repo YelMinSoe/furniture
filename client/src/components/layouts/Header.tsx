@@ -3,6 +3,8 @@ import MainNavigation from "./MainNavigation"
 import { siteConfig } from "@/config/site"
 import MobileNavigation from "./MobileNavigation"
 import { ModeToggle } from "../mode-toggle"
+import { User } from "@/data/user"
+import AuthDropDown from "./AuthDropDown"
 
 const Header = () => {
   return (
@@ -12,6 +14,7 @@ const Header = () => {
         <MobileNavigation items={siteConfig.mainNav} />
         <div className="mr-8 flex flex-1 items-center justify-end lg:mr-0">
           <ModeToggle />
+          <AuthDropDown user={User} />
         </div>
       </nav>
     </header>
