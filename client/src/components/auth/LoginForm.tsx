@@ -1,4 +1,4 @@
-import { Link, useSubmit, useNavigation } from "react-router";
+import { Link, useSubmit, useNavigation, useActionData } from "react-router";
 import { cn } from "cn";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -43,6 +43,7 @@ export function LoginForm({
 }: React.ComponentProps<"div">) {
   const submit = useSubmit();
   const navigation = useNavigation();
+  const actionData = useActionData() as { error: string; message: string };
 
   const isSubmitting = navigation.state === "submitting";
   const {
@@ -75,7 +76,7 @@ export function LoginForm({
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)}>
-            <FieldGroup className="space-y-2">
+            <FieldGroup className="space-y-1">
               <Field>
                 <FieldLabel htmlFor="phone">Phone number</FieldLabel>
                 <Input
@@ -106,6 +107,9 @@ export function LoginForm({
                   </p>
                 )}
               </Field>
+              {actionData && (
+                <p className="text-sm text-red-500">{actionData.message}</p>
+              )}
               <Field>
                 <Button type="submit" disabled={isSubmitting}>
                   {isSubmitting ? "Submitting..." : "Sign In"}
