@@ -14,6 +14,7 @@ import {
   ShoppingCart,
   Star,
   Store,
+  Trash,
   TriangleExclamationPoint,
 } from "lucide-react"
 
@@ -35,4 +36,5 @@ export const Icons = {
   setting: Settings,
   exist: LogOut,
   cart: ShoppingCart,
+  trash: Trash,
 }

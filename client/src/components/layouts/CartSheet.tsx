@@ -4,7 +4,6 @@ import {
   Sheet,
   SheetClose,
   SheetContent,
-  SheetDescription,
   SheetFooter,
   SheetHeader,
   SheetTitle,
@@ -52,8 +51,8 @@ const CartSheet = () => {
             <>
               <ScrollArea className="my-4 h-[68vh] pb-8">
                 <div className="flex-1">
-                  {cartItems.map((cartItem) => (
-                    <CartItem />
+                  {cartItems.map((cart) => (
+                    <CartItem cart={cart} />
                   ))}
                 </div>
               </ScrollArea>
