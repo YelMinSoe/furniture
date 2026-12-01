@@ -11,6 +11,7 @@ import {
   Plus,
   SendHorizonal,
   Settings,
+  ShoppingCart,
   Star,
   Store,
   TriangleExclamationPoint,
@@ -33,4 +34,5 @@ export const Icons = {
   dashBoard: LayoutGrid,
   setting: Settings,
   exist: LogOut,
+  cart: ShoppingCart,
 }
