@@ -14,9 +14,15 @@ const BlogRootLayout = lazy(() => import("./pages/blogs/BlogRootLayout"))
 const Blog = lazy(() => import("./pages/blogs/Blog"))
 const BlogDetail = lazy(() => import("./pages/blogs/BlogDetail"))
 
-import ProductRootLayout from "./pages/products/ProductRootLayout"
-import Product from "./pages/products/Product"
-import ProductDetail from "./pages/products/ProductDetail"
+// import ProductRootLayout from "./pages/products/ProductRootLayout"
+// import Product from "./pages/products/Product"
+// import ProductDetail from "./pages/products/ProductDetail"
+const ProductRootLayout = lazy(
+  () => import("./pages/products/ProductRootLayout")
+)
+const Product = lazy(() => import("./pages/products/Product"))
+const ProductDetail = lazy(() => import("./pages/products/ProductDetail"))
+
 import Register from "./pages/auth/Register"
 import Login from "./pages/auth/Login"
 
@@ -57,10 +63,28 @@ export const router = createBrowserRouter([
       },
       {
         path: "products",
-        Component: ProductRootLayout,
+        Component: () => (
+          <Suspense fallback={<SuspenseFallback />}>
+            <ProductRootLayout />
+          </Suspense>
+        ),
         children: [
-          { index: true, Component: Product },
-          { path: ":productId", Component: ProductDetail }, // blogs/1 => we got 1
+          {
+            index: true,
+            Component: () => (
+              <Suspense fallback={<SuspenseFallback />}>
+                <Product />
+              </Suspense>
+            ),
+          },
+          {
+            path: ":productId",
+            Component: () => (
+              <Suspense fallback={<SuspenseFallback />}>
+                <ProductDetail />
+              </Suspense>
+            ),
+          }, // blogs/1 => we got 1
         ],
       },
     ],
