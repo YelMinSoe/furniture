@@ -2,8 +2,10 @@
 
 import {
   Sheet,
+  SheetClose,
   SheetContent,
   SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -13,6 +15,10 @@ import { Icons } from "../icons"
 import { Badge } from "../ui/badge"
 import { cartItems } from "@/data/carts"
 import { Separator } from "../ui/separator"
+import { Link } from "react-router"
+import { ScrollArea } from "../ui/scroll-area"
+import CartItem from "../carts/CartItem"
+import { formatPrice } from "@/lib/utils"
 
 const CartSheet = () => {
   const itemCount = 4
@@ -36,13 +42,49 @@ const CartSheet = () => {
             <Icons.cart className="size-4" aria-hidden="true" />
           </Button>
         </SheetTrigger>
-        <SheetContent className="data-[side=right]:w-full">
+        <SheetContent className="px-4 data-[side=right]:w-full">
           <SheetHeader className="mb-2">
             <SheetTitle>Cart - {itemCount}</SheetTitle>
           </SheetHeader>
-          <Separator />
+          <Separator className="my-2" />
+
           {cartItems.length > 0 ? (
-            <></>
+            <>
+              <ScrollArea className="my-4 h-[68vh] pb-8">
+                <div className="flex-1">
+                  {cartItems.map((cartItem) => (
+                    <CartItem />
+                  ))}
+                </div>
+              </ScrollArea>
+
+              <div className="space-y-4">
+                <Separator />
+                <div className="space-y-1.5 text-sm">
+                  <div className="flex justify-between">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Taxes</span>
+                    <span>Calcuated at checkout</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Total</span>
+                    <span>{formatPrice(Number(amountTotal.toFixed(2)))}</span>
+                  </div>
+                </div>
+                <SheetFooter>
+                  <SheetClose asChild>
+                    <Button type="submit" asChild>
+                      <Link to="/checkout" aria-label="Check out">
+                        Continue to checkout
+                      </Link>
+                    </Button>
+                  </SheetClose>
+                </SheetFooter>
+              </div>
+            </>
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center">
               <Icons.cart className="mb-4 size-16 text-muted-foreground" />
