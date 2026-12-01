@@ -1,9 +1,9 @@
-import { Link } from "react-router"
+import { Link, Form } from "react-router";
 
 // Local imports
-import { Icons } from "../icons"
-import type { User } from "@/types/type"
-import { Button } from "@/components/ui/button"
+import { Icons } from "../icons";
+import type { User } from "@/types/type";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,12 +12,12 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 // types
 interface UserProps {
-  user: User
+  user: User;
 }
 
 const AuthDropDown = ({ user }: UserProps) => {
@@ -30,9 +30,9 @@ const AuthDropDown = ({ user }: UserProps) => {
           </Link>
         </Button>
       </>
-    )
+    );
   }
-  const initialName = `${user.firstName.charAt(0) ?? ""}${user.lastName.charAt(0) ?? ""}`
+  const initialName = `${user.firstName.charAt(0) ?? ""}${user.lastName.charAt(0) ?? ""}`;
   return (
     <div>
       <DropdownMenu>
@@ -74,15 +74,22 @@ const AuthDropDown = ({ user }: UserProps) => {
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
-            <Link to="/login">
+            {/* <Link to="/login">
               <Icons.exist className="mr-2 size-4" />
               Log Out
-            </Link>
+            </Link> */}
+            <Form method="post" action="/logout">
+              {" "}
+              {/* Form from react-router */}
+              <Button type="submit" className="w-full">
+                Log Out
+              </Button>
+            </Form>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
-  )
-}
+  );
+};
 
-export default AuthDropDown
+export default AuthDropDown;

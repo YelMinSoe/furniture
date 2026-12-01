@@ -1,18 +1,18 @@
-import { Link } from "react-router"
-import { cn } from "cn"
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import z from "zod"
+import { Link, useSubmit } from "react-router";
+import { cn } from "cn";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import z from "zod";
 
 // Local imports
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import {
   Field,
   FieldDescription,
@@ -20,9 +20,9 @@ import {
   FieldGroup,
   FieldLabel,
   FieldSeparator,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { PasswordInput } from "./PasswordInput"
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { PasswordInput } from "./PasswordInput";
 
 // Shemas
 const FormSchema = z.object({
@@ -36,12 +36,13 @@ const FormSchema = z.object({
     .min(8, "Password must be 8 digits")
     .max(8, "Password must be 8 digits")
     .regex(/^\d+$/, "Password must be numbers"),
-})
+});
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const submit = useSubmit();
   const {
     register,
     handleSubmit,
@@ -52,11 +53,12 @@ export function LoginForm({
       phone: "",
       password: "",
     },
-  })
+  });
 
   const onSubmit = (values: z.infer<typeof FormSchema>) => {
-    console.log(values)
-  }
+    // console.log(values);
+    submit(values, { method: "post", action: "/login" }); // Send data to the action(loginAction)
+  };
   return (
     <div
       className={cn("flex w-full max-w-sm flex-col gap-6", className)}
@@ -120,5 +122,5 @@ export function LoginForm({
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }
