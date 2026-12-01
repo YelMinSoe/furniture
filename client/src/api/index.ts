@@ -9,7 +9,7 @@ const api = axios.create({
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response.status === 401) {
+    if (error.response.status === 404) {
       window.location.href = "/login"
       window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}` //for eg . you did not log in, if you go to profile route directly, it is send you login page and after login is successful, it is redirect to profile page.
     }

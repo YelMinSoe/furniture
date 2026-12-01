@@ -26,6 +26,9 @@ const ProductDetail = lazy(() => import("./pages/products/ProductDetail"))
 import Register from "./pages/auth/Register"
 import Login from "./pages/auth/Login"
 
+// loaders
+import { homeLoader } from "./router/loader"
+
 const SuspenseFallback = () => <div className="text-center">Loading...</div>
 export const router = createBrowserRouter([
   {
@@ -33,7 +36,7 @@ export const router = createBrowserRouter([
     Component: RootLayout,
     ErrorBoundary: Error,
     children: [
-      { index: true, Component: Home },
+      { index: true, Component: Home, loader: homeLoader },
       { path: "contact", Component: About },
       {
         path: "blogs",
