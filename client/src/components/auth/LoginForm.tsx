@@ -1,4 +1,4 @@
-import { Link, useSubmit } from "react-router";
+import { Link, useSubmit, useNavigation } from "react-router";
 import { cn } from "cn";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -16,7 +16,6 @@ import {
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
   FieldSeparator,
@@ -43,6 +42,9 @@ export function LoginForm({
   ...props
 }: React.ComponentProps<"div">) {
   const submit = useSubmit();
+  const navigation = useNavigation();
+
+  const isSubmitting = navigation.state === "submitting";
   const {
     register,
     handleSubmit,
@@ -105,7 +107,9 @@ export function LoginForm({
                 )}
               </Field>
               <Field>
-                <Button type="submit">Sign In</Button>
+                <Button type="submit" disabled={isSubmitting}>
+                  {isSubmitting ? "Submitting..." : "Sign In"}
+                </Button>
                 <FieldSeparator className="my-2">
                   Or continue with
                 </FieldSeparator>
