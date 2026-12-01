@@ -1,5 +1,5 @@
 // Library imports
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, redirect } from "react-router";
 import { lazy, Suspense } from "react";
 
 // Local imports
@@ -27,7 +27,7 @@ import Register from "./pages/auth/Register";
 import Login from "./pages/auth/Login";
 
 // loaders
-import { homeLoader } from "./router/loader";
+import { homeLoader, loginLoader } from "./router/loader";
 import { loginAction, logoutAction } from "./router/action";
 
 const SuspenseFallback = () => <div className="text-center">Loading...</div>;
@@ -99,6 +99,11 @@ export const router = createBrowserRouter([
     ],
   },
   { path: "/register", Component: Register },
-  { path: "/login", Component: Login, action: loginAction },
-  { path: "/logout", action: logoutAction },
+  {
+    path: "/login",
+    Component: Login,
+    loader: loginLoader,
+    action: loginAction,
+  },
+  { path: "/logout", action: logoutAction, loader: () => redirect("/") },
 ]);
