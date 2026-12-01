@@ -11,6 +11,8 @@ import {
 import { Button } from "../ui/button"
 import { Icons } from "../icons"
 import { Badge } from "../ui/badge"
+import { cartItems } from "@/data/carts"
+import { Separator } from "../ui/separator"
 
 const CartSheet = () => {
   const itemCount = 4
@@ -34,11 +36,21 @@ const CartSheet = () => {
             <Icons.cart className="size-4" aria-hidden="true" />
           </Button>
         </SheetTrigger>
-        <SheetContent>
-          <SheetHeader>
-            <SheetTitle>Are you absolutely sure?</SheetTitle>
-            <SheetDescription>This action cannot be undone.</SheetDescription>
+        <SheetContent className="data-[side=right]:w-full">
+          <SheetHeader className="mb-2">
+            <SheetTitle>Cart - {itemCount}</SheetTitle>
           </SheetHeader>
+          <Separator />
+          {cartItems.length > 0 ? (
+            <></>
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center">
+              <Icons.cart className="mb-4 size-16 text-muted-foreground" />
+              <div className="font-medium text-muted-foreground">
+                Your cart is empty
+              </div>
+            </div>
+          )}
         </SheetContent>
       </Sheet>
     </div>
