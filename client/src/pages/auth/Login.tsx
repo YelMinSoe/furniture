@@ -9,7 +9,7 @@ const Login = () => {
   return (
     <div className="relative">
       <Link
-        to="/"
+        to="#"
         className="fixed top-6 left-8 text-center text-lg font-bold tracking-tight text-foreground/80 transition-colors hover:text-foreground"
       >
         <Icons.logo className="size-7" aria-hidden="true" />
@@ -20,11 +20,11 @@ const Login = () => {
         <div className="flex w-full items-center justify-center">
           <LoginForm />
         </div>
-        <div className="relative hidden size-full lg:block">
+        <div className="relative hidden lg:block">
           <img
             src={Banner}
             alt="Furniture Shop"
-            className="absolute inset-0 object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         </div>
       </main>

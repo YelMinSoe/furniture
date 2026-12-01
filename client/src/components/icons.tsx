@@ -1,4 +1,6 @@
 import {
+  Eye,
+  EyeOff,
   Heart,
   Home,
   Layers,
@@ -37,4 +39,6 @@ export const Icons = {
   exist: LogOut,
   cart: ShoppingCart,
   trash: Trash,
+  eyeOff: EyeOff,
+  eyeOn: Eye,
 }

@@ -1,5 +1,10 @@
+import { Link } from "react-router"
 import { cn } from "cn"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import z from "zod"
 
+// Local imports
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -11,16 +16,47 @@ import {
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
+  FieldSeparator,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Link } from "react-router"
+import { PasswordInput } from "./PasswordInput"
+
+// Shemas
+const FormSchema = z.object({
+  phone: z
+    .string()
+    .min(7, "Phone number is too short")
+    .max(12, "Phone number is too long")
+    .regex(/^\d+$/, "Phone number must be numbers"),
+  password: z
+    .string()
+    .min(8, "Password must be 8 digits")
+    .max(8, "Password must be 8 digits")
+    .regex(/^\d+$/, "Password must be numbers"),
+})
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<z.infer<typeof FormSchema>>({
+    resolver: zodResolver(FormSchema),
+    defaultValues: {
+      phone: "",
+      password: "",
+    },
+  })
+
+  const onSubmit = (values: z.infer<typeof FormSchema>) => {
+    console.log(values)
+  }
   return (
     <div
       className={cn("flex w-full max-w-sm flex-col gap-6", className)}
@@ -34,16 +70,20 @@ export function LoginForm({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form>
+          <form onSubmit={handleSubmit(onSubmit)}>
             <FieldGroup className="space-y-2">
               <Field>
-                <FieldLabel htmlFor="phone">Phone</FieldLabel>
+                <FieldLabel htmlFor="phone">Phone number</FieldLabel>
                 <Input
+                  {...register("phone")}
                   id="phone"
-                  type="text"
+                  type="tel"
+                  inputMode="numeric"
                   placeholder="08**********"
-                  required
                 />
+                {errors.phone && (
+                  <p className="text-sm text-red-500">{errors.phone.message}</p>
+                )}
               </Field>
               <Field>
                 <div className="flex items-center">
@@ -55,12 +95,18 @@ export function LoginForm({
                     Forgot your password?
                   </a>
                 </div>
-                <Input id="password" type="password" required />
+                <PasswordInput {...register("password")} id="password" />
+                {errors.password && (
+                  <p className="text-sm text-red-500">
+                    {errors.password.message}
+                  </p>
+                )}
               </Field>
               <Field>
-                <Button type="submit" asChild>
-                  <Link to="/">Sign In</Link>
-                </Button>
+                <Button type="submit">Sign In</Button>
+                <FieldSeparator className="my-2">
+                  Or continue with
+                </FieldSeparator>
                 <Button variant="outline" type="button">
                   Sign In with Google
                 </Button>
