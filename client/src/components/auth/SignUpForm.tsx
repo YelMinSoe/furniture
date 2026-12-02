@@ -1,6 +1,10 @@
 import { cn } from "cn";
-import { GalleryVerticalEnd } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import z from "zod";
+import { Link, useActionData, useNavigation, useSubmit } from "react-router";
 
+// Local imports
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -10,41 +14,77 @@ import {
   FieldSeparator,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Icons } from "../icons";
+
+// Schemas
+const FormSchema = z.object({
+  phone: z
+    .string()
+    .min(7, "Phone number is too short")
+    .max(12, "Phone number is too long")
+    .regex(/^\d+$/, "Phone number must be numbers"),
+});
 
 export function SignUpForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const submit = useSubmit();
+  const navigation = useNavigation();
+  const actionData = useActionData() as { error: string; message: string };
+
+  const isSubmitting = navigation.state === "submitting";
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<z.infer<typeof FormSchema>>({
+    resolver: zodResolver(FormSchema),
+    defaultValues: {
+      phone: "",
+    },
+  });
+  //   OnSubmit
+  const onSubmit = (values: z.infer<typeof FormSchema>) => {
+    // console.log(values);
+    submit(values, { method: "post", action: "." }); // "." means current route because we using index : true in routes.tsx
+  };
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <form>
+      <form onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup>
           <div className="flex flex-col items-center gap-2 text-center">
-            <a
-              href="#"
+            <Link
+              to="#"
               className="flex flex-col items-center gap-2 font-medium"
             >
               <div className="flex size-8 items-center justify-center rounded-md">
-                <GalleryVerticalEnd className="size-6" />
+                <Icons.logo />
               </div>
-              <span className="sr-only">Acme Inc.</span>
-            </a>
-            <h1 className="text-xl font-bold">Welcome to Acme Inc.</h1>
+              <span className="sr-only">Funiture Shop</span>
+            </Link>
+            <h1 className="text-xl font-bold">Welcome to Funiture Shop</h1>
             <FieldDescription>
-              Already have an account? <a href="#">Sign in</a>
+              Already have an account? <Link to="/login">Sign in</Link>
             </FieldDescription>
           </div>
           <Field>
-            <FieldLabel htmlFor="email">Email</FieldLabel>
+            <FieldLabel htmlFor="phone">Phone number</FieldLabel>
             <Input
-              id="email"
-              type="email"
-              placeholder="m@example.com"
-              required
+              {...register("phone")}
+              id="phone"
+              type="tel"
+              placeholder="0**********"
             />
+            {errors.phone && (
+              <p className="text-sm text-red-500">{errors.phone.message}</p>
+            )}
           </Field>
+
           <Field>
-            <Button type="submit">Create Account</Button>
+            <Button type="submit">
+              {isSubmitting ? "Submitting..." : "Sign Up"}
+            </Button>
           </Field>
           <FieldSeparator>Or</FieldSeparator>
           <Field className="grid gap-4 sm:grid-cols-2">
@@ -71,7 +111,7 @@ export function SignUpForm({
       </form>
       <FieldDescription className="px-6 text-center">
         By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
-        and <a href="#">Privacy Policy</a>.
+        and <Link to="#">Privacy Policy</Link>.
       </FieldDescription>
     </div>
   );

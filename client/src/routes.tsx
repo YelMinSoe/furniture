@@ -32,6 +32,7 @@ import SignUp from "./pages/auth/SignUp";
 import { homeLoader, loginLoader } from "./router/loader";
 import { loginAction, logoutAction } from "./router/action";
 import Otp from "./pages/auth/Otp";
+import ConfirmPassword from "./pages/auth/ConfirmPassword";
 
 const SuspenseFallback = () => <div className="text-center">Loading...</div>;
 export const router = createBrowserRouter([
@@ -107,6 +108,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, Component: SignUp },
       { path: "otp", Component: Otp },
+      { path: "confirm-password", Component: ConfirmPassword },
     ],
   },
   {
