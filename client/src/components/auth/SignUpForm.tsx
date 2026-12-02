@@ -33,7 +33,6 @@ export function SignUpForm({
   const navigation = useNavigation();
   const actionData = useActionData() as { error: string; message: string };
 
-  const isSubmitting = navigation.state === "submitting";
   const {
     register,
     handleSubmit,
@@ -78,6 +77,9 @@ export function SignUpForm({
             />
             {errors.phone && (
               <p className="text-sm text-red-500">{errors.phone.message}</p>
+            )}
+            {actionData && (
+              <p className="text-xs text-red-400">{actionData?.error}</p>
             )}
           </Field>
 
