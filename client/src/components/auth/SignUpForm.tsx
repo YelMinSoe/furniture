@@ -83,7 +83,7 @@ export function SignUpForm({
 
           <Field>
             <Button type="submit">
-              {isSubmitting ? "Submitting..." : "Sign Up"}
+              {navigation.state === "submitting" ? "Submitting..." : "Sign Up"}
             </Button>
           </Field>
           <FieldSeparator>Or</FieldSeparator>
