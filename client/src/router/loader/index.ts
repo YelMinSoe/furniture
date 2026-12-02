@@ -1,4 +1,5 @@
 import api, { authApi } from "@/api";
+import useAuthStore, { Status } from "@/store/authStore";
 import { redirect } from "react-router";
 
 export const homeLoader = async () => {
@@ -10,6 +11,7 @@ export const homeLoader = async () => {
   }
 };
 
+// Login loader
 export const loginLoader = async () => {
   try {
     const response = await authApi.get("auth-check");
@@ -20,4 +22,14 @@ export const loginLoader = async () => {
   } catch (error) {
     console.log("Login Loader error : ", error);
   }
+};
+
+// Otp loader
+export const otpLoader = async () => {
+  const authStore = useAuthStore.getState();
+
+  if (authStore.status !== Status.otp) {
+    return redirect("/register");
+  }
+  return null;
 };

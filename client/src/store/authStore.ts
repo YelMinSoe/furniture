@@ -3,14 +3,14 @@ import { immer } from "zustand/middleware/immer";
 import { persist, createJSONStorage } from "zustand/middleware";
 
 // enum types
-export enum Status {
-  otp = "otp",
-  confirm = "confirm",
-  verify = "verify",
-  reset = "reset",
-  none = "none",
-}
-
+export const Status = {
+  otp: "otp",
+  confirm: "confirm",
+  verify: "verify",
+  reset: "reset",
+  none: "none",
+} as const;
+export type Status = (typeof Status)[keyof typeof Status];
 // types
 type State = {
   phone: string | null;
