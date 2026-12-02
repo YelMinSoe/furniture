@@ -29,8 +29,14 @@ import Login from "./pages/auth/Login";
 import SignUp from "./pages/auth/SignUp";
 
 // loaders
-import { homeLoader, loginLoader, otpLoader } from "./router/loader";
 import {
+  confirmLoader,
+  homeLoader,
+  loginLoader,
+  otpLoader,
+} from "./router/loader";
+import {
+  confirmAction,
   loginAction,
   logoutAction,
   otpAction,
@@ -118,7 +124,12 @@ export const router = createBrowserRouter([
         action: registerAction,
       },
       { path: "otp", Component: Otp, loader: otpLoader, action: otpAction },
-      { path: "confirm-password", Component: ConfirmPassword },
+      {
+        path: "confirm-password",
+        Component: ConfirmPassword,
+        loader: confirmLoader,
+        action: confirmAction,
+      },
     ],
   },
   {

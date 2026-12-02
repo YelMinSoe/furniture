@@ -1,10 +1,10 @@
-import * as React from "react"
-import { cn } from "cn"
-import { Button } from "../ui/button"
-import { Icons } from "../icons"
+import * as React from "react";
+import { cn } from "cn";
+import { Button } from "../ui/button";
+import { Icons } from "../icons";
 
 function PasswordInput({ className, ...props }: React.ComponentProps<"input">) {
-  const [showPassword, setShowPassword] = React.useState(false)
+  const [showPassword, setShowPassword] = React.useState(false);
   return (
     <div className="relative">
       <input
@@ -34,7 +34,7 @@ function PasswordInput({ className, ...props }: React.ComponentProps<"input">) {
         </span>
       </Button>
     </div>
-  )
+  );
 }
 
-export { PasswordInput }
+export { PasswordInput };

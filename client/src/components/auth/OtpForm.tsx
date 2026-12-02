@@ -30,7 +30,8 @@ const FormSchema = z.object({
 export function OtpForm() {
   const submit = useSubmit();
   const navigation = useNavigation();
-  const actionData = useActionData() as { error?: string } | undefined;
+  const actionData = useActionData() as
+    { error?: string; message: string } | undefined;
   const {
     control,
     handleSubmit,
@@ -96,7 +97,7 @@ export function OtpForm() {
               <p className="mb-2 text-sm text-red-500">{errors.otp.message}</p>
             )}
             {actionData && (
-              <p className="text-xs text-red-400">{actionData?.error}</p>
+              <p className="text-xs text-red-400">{actionData?.message}</p>
             )}
           </Field>
           <FieldDescription>
