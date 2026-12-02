@@ -4,6 +4,7 @@ import { AxiosError } from "axios";
 
 // Local imports
 import api, { authApi } from "@/api";
+import useAuthStore, { Status } from "@/store/authStore";
 
 // Log in Action
 export const loginAction = async ({ request }: ActionFunctionArgs) => {
@@ -52,6 +53,7 @@ export const logoutAction = async () => {
 
 // Register Action
 export const registerAction = async ({ request }: ActionFunctionArgs) => {
+  const authStore = useAuthStore.getState();
   const formData = await request.formData();
   const credentials = Object.fromEntries(formData);
 
@@ -60,6 +62,8 @@ export const registerAction = async ({ request }: ActionFunctionArgs) => {
     if (response.status !== 200) {
       return { error: response.data || "Sending OTP Failed!" };
     }
+
+    authStore.setAuth(response.data.phone, response.data.token, Status.otp);
 
     return redirect("/register/otp");
   } catch (error) {
