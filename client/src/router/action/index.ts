@@ -7,16 +7,27 @@ import api, { authApi } from "@/api";
 
 // Log in Action
 export const loginAction = async ({ request }: ActionFunctionArgs) => {
-  const formData = request.formData();
-  const authData = {
-    phone: (await formData).get("phone"),
-    password: (await formData).get("password"),
-  };
+  const formData = await request.formData();
+  const credentials = Object.fromEntries(formData);
+  // const authData = {
+  //   phone: (await formData).get("phone"),
+  //   password: (await formData).get("password"),
+  // };
   try {
-    const response = await authApi.post("login", authData);
+    const response = await authApi.post("login", credentials);
     if (response.status !== 200) {
       return { error: response.data || "Login Failed!" };
     }
+
+    // Fetch Method
+    // const response = fetch(`${import.meta.env.VITE_API_URL}login`, {
+    //   method: "post",
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //   },
+    //   body: JSON.stringify(credentials),
+    //   credentials: "include",
+    // });
     const redirectTo = new URL(request.url).searchParams.get("redirect") || "/";
     console.log("redirecting to:", redirectTo);
     return redirect(redirectTo);

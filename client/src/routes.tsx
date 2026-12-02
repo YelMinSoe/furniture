@@ -23,12 +23,15 @@ const ProductRootLayout = lazy(
 const Product = lazy(() => import("./pages/products/Product"));
 const ProductDetail = lazy(() => import("./pages/products/ProductDetail"));
 
-import Register from "./pages/auth/Register";
+import AuthRootLayout from "@/pages/auth/AuthRootLayout";
+// import Register from "./pages/auth/Register";
 import Login from "./pages/auth/Login";
+import SignUp from "./pages/auth/SignUp";
 
 // loaders
 import { homeLoader, loginLoader } from "./router/loader";
 import { loginAction, logoutAction } from "./router/action";
+import Otp from "./pages/auth/Otp";
 
 const SuspenseFallback = () => <div className="text-center">Loading...</div>;
 export const router = createBrowserRouter([
@@ -98,7 +101,14 @@ export const router = createBrowserRouter([
       },
     ],
   },
-  { path: "/register", Component: Register },
+  {
+    path: "/register",
+    Component: AuthRootLayout,
+    children: [
+      { index: true, Component: SignUp },
+      { path: "otp", Component: Otp },
+    ],
+  },
   {
     path: "/login",
     Component: Login,
