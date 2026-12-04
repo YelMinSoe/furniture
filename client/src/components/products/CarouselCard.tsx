@@ -1,4 +1,4 @@
-import AutoPlay from "embla-carousel-autoplay"
+import AutoPlay from "embla-carousel-autoplay";
 
 // Local imports
 import {
@@ -7,15 +7,18 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/components/ui/carousel"
-import type { Product } from "@/types/type"
-import { Link } from "react-router"
+} from "@/components/ui/carousel";
+import type { Product } from "@/types/type";
+import { Link } from "react-router";
 
 interface ProductProps {
-  products: Product[]
+  products: Product[];
 }
+const imageUrl = import.meta.env.VITE_IMG_URL;
 
 const CarouselCard = ({ products }: ProductProps) => {
+  console.log("imageUrl:", imageUrl);
+  console.log("first image:", products[0]?.images[0]?.path);
   return (
     <div>
       <Carousel
@@ -31,8 +34,10 @@ const CarouselCard = ({ products }: ProductProps) => {
             <CarouselItem key={product.id} className="pl-1 lg:basis-1/3">
               <div className="flex gap-4 p-4 lg:px-4">
                 <img
-                  src={product.images[0]}
+                  src={imageUrl + product.images[0].path}
                   alt={product.name}
+                  loading="lazy"
+                  decoding="async"
                   className="size-28 rounded-md"
                 />
                 <div className="">
@@ -58,7 +63,7 @@ const CarouselCard = ({ products }: ProductProps) => {
         <CarouselNext />
       </Carousel>
     </div>
-  )
-}
+  );
+};
 
-export default CarouselCard
+export default CarouselCard;
