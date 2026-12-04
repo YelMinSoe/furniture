@@ -16,7 +16,7 @@ type Image = {
   path: string;
 };
 export type Product = {
-  id: string;
+  id: number;
   name: string;
   description: string;
   images: Image[];
@@ -29,13 +29,15 @@ export type Product = {
 };
 
 export type Post = {
-  id: string;
-  author: string;
+  id: number;
+  author: {
+    fullName: string;
+  };
   title: string;
   content: string;
   image: string;
   body: string;
-  updated_at: string;
+  updatedAt: string;
   tags: string[];
 };
 
@@ -65,4 +67,7 @@ export type Cart = {
   };
   category: string;
   subcategory: string;
+};
+export type Tag = {
+  name: string;
 };

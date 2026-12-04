@@ -6,12 +6,13 @@ import { Link, useLoaderData } from "react-router";
 import { Button } from "@/components/ui/button";
 import Couch from "@/data/images/couch.png";
 import CarouselCard from "@/components/products/CarouselCard";
-import { products } from "@/data/products";
-import { posts } from "@/data/posts";
+
 import BlogCard from "@/components/blogs/BlogCard";
 import ProductCard from "@/components/products/ProductCard";
+import type { Product } from "@/types/type";
 
 // const samplePosts = posts.slice(0, 3)
+
 const Home = () => {
   const { productData, postData } = useLoaderData();
   // Component for Titles
@@ -69,14 +70,14 @@ const Home = () => {
         sideText="View All Products"
       />
       <div className="grid grid-cols-1 gap-4 px-4 md:grid-cols-2 md:px-0 lg:grid-cols-4">
-        {products.slice(0, 4).map((product) => (
+        {productData.products.slice(0, 4).map((product: Product) => (
           <ProductCard product={product} key={product.id} />
         ))}
       </div>
 
       <Title title="Recent Blogs" href="/blogs" sideText="View All Posts" />
       {/* why slice? we want target posts. Don't show all posts . show it like sample posts  */}
-      <BlogCard posts={posts.slice(0, 3)} />
+      <BlogCard posts={postData.posts} />
     </div>
   );
 };

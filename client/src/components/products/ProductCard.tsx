@@ -1,9 +1,9 @@
 // Library imports
-import { Link } from "react-router"
+import { Link } from "react-router";
 
 // Local imports
-import type { Product } from "@/types/type"
-import { Icons } from "../icons"
+import type { Product } from "@/types/type";
+import { Icons } from "../icons";
 import {
   Card,
   CardContent,
@@ -11,15 +11,18 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import { AspectRatio } from "../ui/aspect-ratio"
-import { Button } from "../ui/button"
-import { cn, formatPrice } from "@/lib/utils"
+} from "@/components/ui/card";
+import { AspectRatio } from "../ui/aspect-ratio";
+import { Button } from "../ui/button";
+import { cn, formatPrice } from "@/lib/utils";
 
 // types
 interface ProductProps extends React.HtmlHTMLAttributes<HTMLDivElement> {
-  product: Product
+  product: Product;
 }
+
+const imageUrl = import.meta.env.VITE_IMG_URL;
+
 const ProductCard = ({ product, className }: ProductProps) => {
   return (
     <Card
@@ -32,10 +35,11 @@ const ProductCard = ({ product, className }: ProductProps) => {
         <CardHeader className="border-b p-0">
           <AspectRatio ratio={1 / 1} className="bg-muted">
             <img
-              src={product.images[0]}
+              src={imageUrl + product.images[0].path}
               alt="product image"
-              className="size-full object-cover"
+              className="size-full object-contain"
               loading="lazy"
+              decoding="async"
             />
           </AspectRatio>
         </CardHeader>
@@ -71,7 +75,7 @@ const ProductCard = ({ product, className }: ProductProps) => {
         )}
       </CardFooter>
     </Card>
-  )
-}
+  );
+};
 
-export default ProductCard
+export default ProductCard;
