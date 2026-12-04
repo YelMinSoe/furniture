@@ -27,7 +27,7 @@ var whitelist = ["http://example1.com", "http://localhost:5173"];
 var corsOptions = {
   origin: function (
     origin: any,
-    callback: (err: Error | null, origin?: any) => void
+    callback: (err: Error | null, origin?: any) => void,
   ) {
     // Allow requests with no origin ( like mobile apps or curl requests)
     if (!origin) return callback(null, true);
@@ -59,7 +59,7 @@ i18next
         process.cwd(),
         "src/locales",
         "{{lng}}",
-        "{{ns}}.json"
+        "{{ns}}.json",
       ),
     },
     detection: {

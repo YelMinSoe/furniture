@@ -10,11 +10,40 @@ import CarouselCard from "@/components/products/CarouselCard";
 import BlogCard from "@/components/blogs/BlogCard";
 import ProductCard from "@/components/products/ProductCard";
 import type { Product } from "@/types/type";
+import { useQuery } from "@tanstack/react-query";
+import { postQuery, productQuery } from "@/api/query";
 
 // const samplePosts = posts.slice(0, 3)
 
 const Home = () => {
-  const { productData, postData } = useLoaderData();
+  // const { productData, postData } = useLoaderData();
+
+  const {
+    data: productData,
+    isLoading: isLoadingProduct,
+    isError: isErrorProduct,
+    error: errorProduct,
+    refetch: refetchProduct,
+  } = useQuery(productQuery("?limit=8"));
+  const {
+    data: postData,
+    isLoading: isLoadingPost,
+    isError: isErrorPost,
+    error: errorPost,
+    refetch: refetchPost,
+  } = useQuery(postQuery("?limit=3"));
+
+  if (isLoadingProduct && isLoadingPost) {
+    return <p className="text-center">Loading...</p>;
+  }
+  if (isErrorProduct && isErrorPost) {
+    return (
+      <p className="text-center">
+        {errorProduct?.message} & {errorPost?.message}
+      </p>
+    );
+  }
+
   // Component for Titles
   const Title = ({
     title,

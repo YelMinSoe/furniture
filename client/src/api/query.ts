@@ -19,7 +19,7 @@ const fetchProducts = async (q?: string) => {
 };
 export const productQuery = (q?: string) => ({
   queryKey: ["products", q],
-  queryFn: fetchProducts,
+  queryFn: () => fetchProducts(q),
 });
 
 const fetchPosts = async (q?: string) =>
@@ -27,5 +27,5 @@ const fetchPosts = async (q?: string) =>
 
 export const postQuery = (q?: string) => ({
   queryKey: ["posts", q],
-  queryFn: fetchPosts,
+  queryFn: () => fetchPosts(q),
 });
