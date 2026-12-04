@@ -6,6 +6,8 @@ import { Link, useLoaderData } from "react-router";
 import { Button } from "@/components/ui/button";
 import Couch from "@/data/images/couch.png";
 import CarouselCard from "@/components/products/CarouselCard";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 import BlogCard from "@/components/blogs/BlogCard";
 import ProductCard from "@/components/products/ProductCard";
@@ -34,13 +36,38 @@ const Home = () => {
   } = useQuery(postQuery("?limit=3"));
 
   if (isLoadingProduct && isLoadingPost) {
-    return <p className="text-center">Loading...</p>;
+    return (
+      <div className="text-center">
+        <Card className="w-full max-w-xs">
+          <CardHeader>
+            <Skeleton className="h-4 w-2/3" />
+            <Skeleton className="h-4 w-1/2" />
+          </CardHeader>
+          <CardContent>
+            <Skeleton className="aspect-video w-full" />
+          </CardContent>
+        </Card>
+      </div>
+    );
   }
   if (isErrorProduct && isErrorPost) {
     return (
-      <p className="text-center">
-        {errorProduct?.message} & {errorPost?.message}
-      </p>
+      <div className="container mx-auto my-32 flex flex-1 place-items-center">
+        <div className="text-center text-red-500">
+          <p className="mb-4">
+            {errorProduct?.message} & {errorPost?.message}
+          </p>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              refetchProduct();
+              refetchPost();
+            }}
+          >
+            Retry
+          </Button>
+        </div>
+      </div>
     );
   }
 
@@ -92,7 +119,7 @@ const Home = () => {
         {/* Image section */}
         <img src={Couch} alt="Couch-image" className="w-full lg:w-3/5" />
       </div>
-      <CarouselCard products={productData.products} />
+      {productData && <CarouselCard products={productData.products} />}
       <Title
         title="Featured Products"
         href="/products"
@@ -106,7 +133,7 @@ const Home = () => {
 
       <Title title="Recent Blogs" href="/blogs" sideText="View All Posts" />
       {/* why slice? we want target posts. Don't show all posts . show it like sample posts  */}
-      <BlogCard posts={postData.posts} />
+      {postData && <BlogCard posts={postData.posts} />}
     </div>
   );
 };
