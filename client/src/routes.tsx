@@ -31,7 +31,7 @@ import SignUp from "./pages/auth/SignUp";
 // loaders
 import {
   confirmLoader,
-  // homeLoader,
+  homeLoader,
   loginLoader,
   otpLoader,
 } from "./router/loader";
@@ -55,7 +55,7 @@ export const router = createBrowserRouter([
       {
         index: true,
         Component: Home,
-        // loader: homeLoader
+        loader: homeLoader,
       },
       { path: "contact", Component: About },
       {

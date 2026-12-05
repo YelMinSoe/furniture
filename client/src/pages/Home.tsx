@@ -1,18 +1,19 @@
 /* eslint-disable react-hooks/static-components */
 // Library imports
-import { Link, useLoaderData } from "react-router";
+import { Link } from "react-router";
 
 // Local imports
 import { Button } from "@/components/ui/button";
 import Couch from "@/data/images/couch.png";
 import CarouselCard from "@/components/products/CarouselCard";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+// import { Card, CardContent, CardHeader } from "@/components/ui/card";
+// import { Skeleton } from "@/components/ui/skeleton";
 
 import BlogCard from "@/components/blogs/BlogCard";
 import ProductCard from "@/components/products/ProductCard";
 import type { Product } from "@/types/type";
-import { useQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
+// import { useQuery } from "@tanstack/react-query";
 import { postQuery, productQuery } from "@/api/query";
 
 // const samplePosts = posts.slice(0, 3)
@@ -20,56 +21,59 @@ import { postQuery, productQuery } from "@/api/query";
 const Home = () => {
   // const { productData, postData } = useLoaderData();
 
-  const {
-    data: productData,
-    isLoading: isLoadingProduct,
-    isError: isErrorProduct,
-    error: errorProduct,
-    refetch: refetchProduct,
-  } = useQuery(productQuery("?limit=8"));
-  const {
-    data: postData,
-    isLoading: isLoadingPost,
-    isError: isErrorPost,
-    error: errorPost,
-    refetch: refetchPost,
-  } = useQuery(postQuery("?limit=3"));
+  // const {
+  //   data: productData,
+  //   isLoading: isLoadingProduct,
+  //   isError: isErrorProduct,
+  //   error: errorProduct,
+  //   refetch: refetchProduct,
+  // } = useQuery(productQuery("?limit=8"));
+  // const {
+  //   data: postData,
+  //   isLoading: isLoadingPost,
+  //   isError: isErrorPost,
+  //   error: errorPost,
+  //   refetch: refetchPost,
+  // } = useQuery(postQuery("?limit=3"));
 
-  if (isLoadingProduct && isLoadingPost) {
-    return (
-      <div className="text-center">
-        <Card className="w-full max-w-xs">
-          <CardHeader>
-            <Skeleton className="h-4 w-2/3" />
-            <Skeleton className="h-4 w-1/2" />
-          </CardHeader>
-          <CardContent>
-            <Skeleton className="aspect-video w-full" />
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-  if (isErrorProduct && isErrorPost) {
-    return (
-      <div className="container mx-auto my-32 flex flex-1 place-items-center">
-        <div className="text-center text-red-500">
-          <p className="mb-4">
-            {errorProduct?.message} & {errorPost?.message}
-          </p>
-          <Button
-            variant="secondary"
-            onClick={() => {
-              refetchProduct();
-              refetchPost();
-            }}
-          >
-            Retry
-          </Button>
-        </div>
-      </div>
-    );
-  }
+  // if (isLoadingProduct && isLoadingPost) {
+  //   return (
+  //     <div className="text-center">
+  //       <Card className="w-full max-w-xs">
+  //         <CardHeader>
+  //           <Skeleton className="h-4 w-2/3" />
+  //           <Skeleton className="h-4 w-1/2" />
+  //         </CardHeader>
+  //         <CardContent>
+  //           <Skeleton className="aspect-video w-full" />
+  //         </CardContent>
+  //       </Card>
+  //     </div>
+  //   );
+  // }
+  // if (isErrorProduct && isErrorPost) {
+  //   return (
+  //     <div className="container mx-auto my-32 flex flex-1 place-items-center">
+  //       <div className="text-center text-red-500">
+  //         <p className="mb-4">
+  //           {errorProduct?.message} & {errorPost?.message}
+  //         </p>
+  //         <Button
+  //           variant="secondary"
+  //           onClick={() => {
+  //             refetchProduct();
+  //             refetchPost();
+  //           }}
+  //         >
+  //           Retry
+  //         </Button>
+  //       </div>
+  //     </div>
+  //   );
+  // }
+
+  const { data: productData } = useSuspenseQuery(productQuery("?limit=8"));
+  const { data: postData } = useSuspenseQuery(postQuery("?limit=3"));
 
   // Component for Titles
   const Title = ({

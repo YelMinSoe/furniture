@@ -2,22 +2,29 @@ import api, { authApi } from "@/api";
 import useAuthStore, { Status } from "@/store/authStore";
 import { redirect } from "react-router";
 import { products } from "../../data/products";
+import { postQuery, productQuery, queryClient } from "@/api/query";
+
+// export const homeLoader = async () => {
+//   try {
+//     const products = await api.get("users/products?limit=8");
+//     const posts = await api.get("users/posts/infinite?limit=3");
+
+//     // const [products, posts] = await Promise.all([
+//     //   //run (call api )at the same time but should not use because of if refresh token is expired, it is refreshed at the same time
+//     //   api.get("users/products?limit=8"),
+//     //   api.get("users/posts/infinite?limit=3"),
+//     // ]);
+
+//     return { productData: products.data, postData: posts.data };
+//   } catch (error) {
+//     console.log("Home Loader error : ", error);
+//   }
+// };
 
 export const homeLoader = async () => {
-  try {
-    const products = await api.get("users/products?limit=8");
-    const posts = await api.get("users/posts/infinite?limit=3");
-
-    // const [products, posts] = await Promise.all([
-    //   //run (call api )at the same time but should not use because of if refresh token is expired, it is refreshed at the same time
-    //   api.get("users/products?limit=8"),
-    //   api.get("users/posts/infinite?limit=3"),
-    // ]);
-
-    return { productData: products.data, postData: posts.data };
-  } catch (error) {
-    console.log("Home Loader error : ", error);
-  }
+  queryClient.query(productQuery("?limit=8"));
+  queryClient.query(postQuery("?limit=3"));
+  return null;
 };
 
 // Login loader
