@@ -2,7 +2,12 @@ import api, { authApi } from "@/api";
 import useAuthStore, { Status } from "@/store/authStore";
 import { redirect } from "react-router";
 import { products } from "../../data/products";
-import { postQuery, productQuery, queryClient } from "@/api/query";
+import {
+  postInfiniteQuery,
+  postQuery,
+  productQuery,
+  queryClient,
+} from "@/api/query";
 
 // export const homeLoader = async () => {
 //   try {
@@ -57,5 +62,10 @@ export const confirmLoader = async () => {
   if (authStore.status !== Status.confirm) {
     return redirect("/register");
   }
+  return null;
+};
+
+export const blogInfiniteLoder = async () => {
+  await queryClient.infiniteQuery(postInfiniteQuery());
   return null;
 };

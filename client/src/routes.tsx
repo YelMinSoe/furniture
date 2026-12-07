@@ -30,6 +30,7 @@ import SignUp from "./pages/auth/SignUp";
 
 // loaders
 import {
+  blogInfiniteLoder,
   confirmLoader,
   homeLoader,
   loginLoader,
@@ -78,6 +79,7 @@ export const router = createBrowserRouter([
                 <Blog />
               </Suspense>
             ),
+            loader: blogInfiniteLoder,
           },
           {
             path: ":postId",
