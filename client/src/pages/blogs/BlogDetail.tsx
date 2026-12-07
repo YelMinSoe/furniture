@@ -1,15 +1,24 @@
 // Library imports
-import { Link, useParams } from "react-router"
+import { Link, useLoaderData } from "react-router";
 
 // Local imports
-import { posts } from "@/data/posts"
-import { Icons } from "@/components/icons"
-import { Button } from "@/components/ui/button"
-import RichTextRenderer from "@/components/blogs/RichTextRenderer"
+// import { posts } from "@/data/posts";
+import { Icons } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import RichTextRenderer from "@/components/blogs/RichTextRenderer";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { onePostQuery, postQuery } from "@/api/query";
+import type { Post, Tag } from "@/types/type";
+
+const imgUrl = import.meta.env.VITE_IMG_URL;
 
 const BlogDetail = () => {
-  const { postId } = useParams()
-  const post = posts.find((post) => post.id === postId)
+  // const { postId } = useParams();
+  const { postId } = useLoaderData();
+  const { data: postData } = useSuspenseQuery(postQuery("?limit=6"));
+  const { data: postDetail } = useSuspenseQuery(onePostQuery(postId));
+
+  // const post = posts.find((post) => post.id === postId);
   return (
     <div className="container mx-auto px-4 lg:px-0">
       <section className="flex flex-col lg:flex-row">
@@ -20,27 +29,42 @@ const BlogDetail = () => {
               All Posts
             </Link>
           </Button>
-          {post ? (
+          {postDetail ? (
             <>
-              <h2 className="mb-3 text-3xl font-extrabold">{post.title}</h2>
+              <h2 className="mb-3 text-3xl font-extrabold">
+                {postDetail.post.title}
+              </h2>
               <div className="text-sm">
                 <span>
-                  By <span className="font-semibold">{post.author}</span> on{" "}
-                  <span className="font-semibold">{post.updated_at}</span>
+                  By{" "}
+                  <span className="font-semibold">
+                    {postDetail.post.author.fullName}
+                  </span>{" "}
+                  on{" "}
+                  <span className="font-semibold">
+                    {postDetail.post.updatedAt}
+                  </span>
                 </span>
               </div>
-              <h3 className="my-6 text-base font-normal">{post.content}</h3>
+              <h3 className="my-6 text-base font-normal">
+                {postDetail.post.content}
+              </h3>
               <img
-                src={post.image}
+                src={imgUrl + postDetail.post.image}
                 alt="Post image"
                 className="w-full rounded-xl"
+                loading="lazy"
+                decoding="async"
               />
               {/* <p className="">{post.body}</p> */}
-              <RichTextRenderer content={post.body} className="my-8" />
+              <RichTextRenderer
+                content={postDetail.post.body}
+                className="my-8"
+              />
               <div className="mb-12 space-x-2">
-                {post.tags.map((tag, i) => (
+                {postDetail.post.tags.map((tag: Tag, i: number) => (
                   <Button variant="secondary" key={i}>
-                    {tag}
+                    {tag.name}
                   </Button>
                 ))}
               </div>
@@ -57,13 +81,19 @@ const BlogDetail = () => {
             <h3 className="">Other Blog Posts</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1">
-            {posts.map((post) => (
+            {postData.posts.map((post: Post) => (
               <Link
                 to={`/blogs/${post?.id}`}
                 className="mb-6 flex items-start gap-2"
                 key={post.id}
               >
-                <img src={post?.image} alt="Blog post" className="w-1/4" />
+                <img
+                  src={imgUrl + post?.image}
+                  alt="Blog post"
+                  className="w-1/4"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="w-3/4 text-sm font-medium text-muted-foreground">
                   <p className="line-clamp-2">{post?.content}</p>
                   <i className="">... see more</i>
@@ -74,7 +104,7 @@ const BlogDetail = () => {
         </section>
       </section>
     </div>
-  )
-}
+  );
+};
 
-export default BlogDetail
+export default BlogDetail;
