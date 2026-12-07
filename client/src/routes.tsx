@@ -35,6 +35,7 @@ import {
   homeLoader,
   loginLoader,
   otpLoader,
+  postLoader,
 } from "./router/loader";
 import {
   confirmAction,
@@ -88,6 +89,7 @@ export const router = createBrowserRouter([
                 <BlogDetail />
               </Suspense>
             ),
+            loader: postLoader,
           }, // blogs/1 => we got 1
         ],
       },

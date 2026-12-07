@@ -44,3 +44,19 @@ export const postInfiniteQuery = () => ({
   // getPreviousPageParam: (firstPage, pages) => firstPage.prevCursor ?? undefined
   // maxPages: 6,
 });
+
+const fetchOnePost = async (id: number) => {
+  const response = await api.get(`users/posts/${id}`);
+  if (!id) {
+    throw new Response("", {
+      status: 404,
+      statusText: "Not Found",
+    });
+  }
+  return response.data;
+};
+
+export const onePostQuery = (id: number) => ({
+  queryKey: ["posts", "detail", id],
+  queryFn: () => fetchOnePost(id),
+});

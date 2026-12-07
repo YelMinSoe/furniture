@@ -1,8 +1,9 @@
 import api, { authApi } from "@/api";
 import useAuthStore, { Status } from "@/store/authStore";
-import { redirect } from "react-router";
+import { redirect, type LoaderFunctionArgs } from "react-router";
 import { products } from "../../data/products";
 import {
+  onePostQuery,
   postInfiniteQuery,
   postQuery,
   productQuery,
@@ -68,4 +69,14 @@ export const confirmLoader = async () => {
 export const blogInfiniteLoder = async () => {
   await queryClient.infiniteQuery(postInfiniteQuery());
   return null;
+};
+
+// post loader
+export const postLoader = async ({ params }: LoaderFunctionArgs) => {
+  if (params.postId) {
+    throw new Error("No Post ID provided");
+  }
+  await queryClient.query(postQuery("?limit=6"));
+  await queryClient.query(onePostQuery(Number(params.postId)));
+  return { postId: params.postId };
 };
