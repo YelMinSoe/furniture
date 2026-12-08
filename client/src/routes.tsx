@@ -37,6 +37,7 @@ import {
   otpLoader,
   postLoader,
   productInfiniteLoader,
+  productLoader,
 } from "./router/loader";
 import {
   confirmAction,
@@ -118,6 +119,7 @@ export const router = createBrowserRouter([
                 <ProductDetail />
               </Suspense>
             ),
+            loader: productLoader,
           }, // blogs/1 => we got 1
         ],
       },

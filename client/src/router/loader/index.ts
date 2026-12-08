@@ -5,6 +5,7 @@ import { redirect, type LoaderFunctionArgs } from "react-router";
 import {
   categoryTypeQuery,
   onePostQuery,
+  oneProductQuery,
   postInfiniteQuery,
   postQuery,
   productInfiniteQuery,
@@ -76,7 +77,7 @@ export const blogInfiniteLoder = async () => {
 
 // post loader
 export const postLoader = async ({ params }: LoaderFunctionArgs) => {
-  if (params.postId) {
+  if (!params.postId) {
     throw new Error("No Post ID provided");
   }
   await queryClient.query(postQuery("?limit=6"));
@@ -90,4 +91,14 @@ export const productInfiniteLoader = async () => {
   await queryClient.query(categoryTypeQuery());
   await queryClient.infiniteQuery(productInfiniteQuery()).catch(noop);
   return null;
+};
+
+//  Product loader
+export const productLoader = async ({ params }: LoaderFunctionArgs) => {
+  if (!params.productId) {
+    throw new Error("No Product ID provided");
+  }
+  await queryClient.query(productQuery("?limit=4"));
+  await queryClient.query(oneProductQuery(Number(params.productId)));
+  return { productId: params.productId };
 };

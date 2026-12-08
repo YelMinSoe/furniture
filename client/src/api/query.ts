@@ -105,3 +105,21 @@ export const productInfiniteQuery = (
   // getPreviousPageParam: (firstPage, pages) => firstPage.prevCursor ?? undefined
   // maxPages: 6,
 });
+
+// Fetch one product
+
+const fetchOneProduct = async (id: number) => {
+  const product = await api.get(`users/products/${id}`);
+  if (!id) {
+    throw new Response("", {
+      status: 404,
+      statusText: "Not Found",
+    });
+  }
+  return product.data;
+};
+
+export const oneProductQuery = (id: number) => ({
+  queryKey: ["product", "detail", id],
+  queryFn: () => fetchOneProduct(id),
+});
