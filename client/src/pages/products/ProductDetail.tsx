@@ -1,4 +1,4 @@
-import { Link, useLoaderData } from "react-router";
+import { Link, useLoaderData, useNavigate } from "react-router";
 import Autoplay from "embla-carousel-autoplay";
 
 // Local imports
@@ -32,16 +32,19 @@ const imgUrl = import.meta.env.VITE_IMG_URL;
 const ProductDetail = () => {
   // const { productId } = useParams()
   // const product = products.find((product) => product.id === productId)
+  const navigate = useNavigate();
   const { productId } = useLoaderData();
   const { data: productData } = useSuspenseQuery(productQuery("?limit=4"));
   const { data: productDetail } = useSuspenseQuery(oneProductQuery(productId));
 
   return (
     <div className="container mx-auto px-4 md:px-0">
-      <Button asChild className="mt-8" variant="outline">
-        <Link to="/products">
-          <Icons.back /> All Products
-        </Link>
+      <Button className="mt-8" variant="outline" onClick={() => navigate(-1)}>
+        {" "}
+        // why -1? because of current page is 1.
+        <Icons.back /> All Products
+        {/* <Link to="/products">
+        </Link> */}
       </Button>
       <section className="my-6 flex flex-col gap-16 md:flex-row md:gap-16">
         <Carousel
