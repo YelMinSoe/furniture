@@ -60,3 +60,47 @@ export const onePostQuery = (id: number) => ({
   queryKey: ["posts", "detail", id],
   queryFn: () => fetchOnePost(id),
 });
+
+const fetchCategoryType = async () => {
+  await api.get("users/filter-type").then((res) => res.data);
+};
+export const categoryTypeQuery = () => ({
+  queryKey: ["category", "type"],
+  queryFn: fetchCategoryType,
+});
+
+const fetchInfiniteProducts = async ({
+  pageParam = null,
+  categories = null,
+  types = null,
+}: {
+  pageParam?: number | null;
+  categories?: string | null;
+  types?: string | null;
+}) => {
+  let query = pageParam ? `?limit=9&cursor=${pageParam}` : "?limit=9";
+  if (categories) query += `&categories=${categories}`;
+  if (types) query += `&types=${types}`;
+
+  const response = await api.get(`users/products/${query}`);
+  return response.data;
+};
+
+export const productInfiniteQuery = (
+  categories: string | null = null,
+  types: string | null = null
+) => ({
+  queryKey: [
+    "products",
+    "infinite",
+    categories ?? undefined,
+    types ?? undefined,
+  ],
+  queryFn: ({ pageParam }: { pageParam: number | null }) =>
+    fetchInfiniteProducts({ pageParam, categories, types }),
+  placeholderData: keepPreviousData,
+  initialPageParam: null, // Start with no cursor
+  getNextPageParam: (lastPage, pages) => lastPage.nextCursor ?? undefined,
+  // getPreviousPageParam: (firstPage, pages) => firstPage.prevCursor ?? undefined
+  // maxPages: 6,
+});
