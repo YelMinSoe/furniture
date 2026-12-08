@@ -1,14 +1,17 @@
 import api, { authApi } from "@/api";
 import useAuthStore, { Status } from "@/store/authStore";
 import { redirect, type LoaderFunctionArgs } from "react-router";
-import { products } from "../../data/products";
+
 import {
+  categoryTypeQuery,
   onePostQuery,
   postInfiniteQuery,
   postQuery,
+  productInfiniteQuery,
   productQuery,
   queryClient,
 } from "@/api/query";
+import { noop } from "@tanstack/react-query";
 
 // export const homeLoader = async () => {
 //   try {
@@ -79,4 +82,12 @@ export const postLoader = async ({ params }: LoaderFunctionArgs) => {
   await queryClient.query(postQuery("?limit=6"));
   await queryClient.query(onePostQuery(Number(params.postId)));
   return { postId: params.postId };
+};
+
+// Product infinte loader
+
+export const productInfiniteLoader = async () => {
+  await queryClient.query(categoryTypeQuery());
+  await queryClient.infiniteQuery(productInfiniteQuery()).catch(noop);
+  return null;
 };

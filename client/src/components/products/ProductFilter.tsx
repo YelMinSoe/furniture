@@ -1,13 +1,17 @@
-import { useForm } from "react-hook-form"
-import z from "zod"
-import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form";
+import z from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 // Local imports
-import type { Category } from "@/types/type"
-import { Button } from "../ui/button"
+import type { Category } from "@/types/type";
+import { Button } from "../ui/button";
 
 // types
 interface FilterProps {
-  filterList: { categories: Category[]; types: Category[] }
+  categories: Category[];
+  types: Category[];
+}
+interface ProductFilterProps {
+  filterList: FilterProps;
 }
 
 const FormSchema = z.object({
@@ -19,8 +23,8 @@ const FormSchema = z.object({
   types: z.array(z.string()).refine((value) => value.some((item) => item), {
     message: "You have to select at least one type",
   }),
-})
-const ProductFilter = ({ filterList }: FilterProps) => {
+});
+const ProductFilter = ({ filterList }: ProductFilterProps) => {
   const {
     register,
     formState: { errors },
@@ -31,11 +35,11 @@ const ProductFilter = ({ filterList }: FilterProps) => {
       categories: [],
       types: [],
     },
-  })
+  });
 
   const onSubmit = (data: z.infer<typeof FormSchema>) => {
-    console.log(data)
-  }
+    console.log(data);
+  };
   return (
     <form className="" onSubmit={handleSubmit(onSubmit)}>
       <div className="mb-4">
@@ -48,7 +52,7 @@ const ProductFilter = ({ filterList }: FilterProps) => {
               className="mr-4 cursor-pointer"
               {...register("categories")}
             />
-            {category.label}
+            {category.name}
           </label>
         ))}
         {errors.categories && (
@@ -68,7 +72,7 @@ const ProductFilter = ({ filterList }: FilterProps) => {
               className="mr-4 cursor-pointer"
               {...register("types")}
             />
-            {type.label}
+            {type.name}
           </label>
         ))}
         {errors.types && (
@@ -81,7 +85,7 @@ const ProductFilter = ({ filterList }: FilterProps) => {
         Filter
       </Button>
     </form>
-  )
-}
+  );
+};
 
-export default ProductFilter
+export default ProductFilter;
