@@ -12,19 +12,27 @@ interface FilterProps {
 }
 interface ProductFilterProps {
   filterList: FilterProps;
+  selectedCategory: string[];
+  selectedType: string[];
+  onFilterChange: (category: string[], type: string[]) => void;
 }
 
 const FormSchema = z.object({
-  categories: z
-    .array(z.string())
-    .refine((value) => value.some((item) => item), {
-      message: "You have to select at least one item",
-    }),
-  types: z.array(z.string()).refine((value) => value.some((item) => item), {
-    message: "You have to select at least one type",
-  }),
+  categories: z.array(z.string()),
+  // .refine((value) => value.some((item) => item), {
+  //   message: "You have to select at least one item",
+  // }),
+  types: z.array(z.string()),
+  // .refine((value) => value.some((item) => item), {
+  //   message: "You have to select at least one type",
+  // }),
 });
-const ProductFilter = ({ filterList }: ProductFilterProps) => {
+const ProductFilter = ({
+  filterList,
+  selectedCategory,
+  selectedType,
+  onFilterChange,
+}: ProductFilterProps) => {
   const {
     register,
     formState: { errors },
@@ -32,13 +40,13 @@ const ProductFilter = ({ filterList }: ProductFilterProps) => {
   } = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      categories: [],
-      types: [],
+      categories: selectedCategory,
+      types: selectedType,
     },
   });
 
   const onSubmit = (data: z.infer<typeof FormSchema>) => {
-    console.log(data);
+    onFilterChange(data.categories, data.types);
   };
   return (
     <form className="" onSubmit={handleSubmit(onSubmit)}>

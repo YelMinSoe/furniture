@@ -62,7 +62,8 @@ export const onePostQuery = (id: number) => ({
 });
 
 const fetchCategoryType = async () => {
-  await api.get("users/filter-type").then((res) => res.data);
+  const response = await api.get("users/filter-type");
+  return response.data;
 };
 export const categoryTypeQuery = () => ({
   queryKey: ["category", "type"],
@@ -79,8 +80,8 @@ const fetchInfiniteProducts = async ({
   types?: string | null;
 }) => {
   let query = pageParam ? `?limit=9&cursor=${pageParam}` : "?limit=9";
-  if (categories) query += `&categories=${categories}`;
-  if (types) query += `&types=${types}`;
+  if (categories) query += `&category=${categories}`;
+  if (types) query += `&type=${types}`;
 
   const response = await api.get(`users/products/${query}`);
   return response.data;
