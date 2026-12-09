@@ -15,6 +15,7 @@ import {
 import { AspectRatio } from "../ui/aspect-ratio";
 import { Button } from "../ui/button";
 import { cn, formatPrice } from "@/lib/utils";
+import { useCartStore } from "@/store/cartStore";
 
 // types
 interface ProductProps extends React.HtmlHTMLAttributes<HTMLDivElement> {
@@ -24,6 +25,18 @@ interface ProductProps extends React.HtmlHTMLAttributes<HTMLDivElement> {
 const imageUrl = import.meta.env.VITE_IMG_URL;
 
 const ProductCard = ({ product, className }: ProductProps) => {
+  const { carts, addItem } = useCartStore();
+  const cartItem = carts.find((item) => item.id === product.id);
+
+  const handleAddToCart = () => {
+    addItem({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.images[0].path,
+      quantity: 1,
+    });
+  };
   return (
     <Card
       className={cn(
@@ -56,7 +69,7 @@ const ProductCard = ({ product, className }: ProductProps) => {
         </CardDescription>
       </CardContent>
       <CardFooter className="p-4 pt-1">
-        {product.status === "sold" ? (
+        {product.status === "INACTIVE" ? (
           <Button
             size="sm"
             disabled={true}
@@ -69,8 +82,11 @@ const ProductCard = ({ product, className }: ProductProps) => {
           <Button
             size="sm"
             className="h-8 w-full cursor-pointer rounded-sm bg-own font-bold"
+            onClick={handleAddToCart}
+            disabled={!!cartItem}
           >
-            <Icons.addToCart className="" /> Add to cart
+            {!cartItem && <Icons.addToCart className="" />}{" "}
+            {!cartItem ? "Add to cart" : "Added to cart"}
           </Button>
         )}
       </CardFooter>

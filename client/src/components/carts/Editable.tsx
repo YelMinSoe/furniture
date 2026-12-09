@@ -2,7 +2,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import z from "zod";
-import { toast } from "sonner";
+// import { toast } from "sonner";
 import { Button } from "../ui/button";
 import { Icons } from "../icons";
 
@@ -25,8 +25,8 @@ interface EditableProps {
 
 const Editable = ({ quantity, onUpdate, onDelete }: EditableProps) => {
   const {
-    register,
-    handleSubmit,
+    // register,
+    // handleSubmit,
     formState: { errors },
     setValue,
     watch,
@@ -78,7 +78,7 @@ const Editable = ({ quantity, onUpdate, onDelete }: EditableProps) => {
           defaultValue={1}
           aria-label="Quantity"
           inputMode="numeric" // mobile phone
-          className="h-8 w-16 rounded-none text-center"
+          className="h-8 w-16 [appearance:textfield] rounded-none text-center [&::-webkit-inner-spin-button]:appearance-none" //[appearance:textfield] that remove default increase and decrease button in input text
         />
 
         <Button
