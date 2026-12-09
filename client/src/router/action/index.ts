@@ -5,6 +5,7 @@ import { AxiosError } from "axios";
 // Local imports
 import api, { authApi } from "@/api";
 import useAuthStore, { Status } from "@/store/authStore";
+import { queryClient } from "@/api/query";
 
 // Log in Action
 export const loginAction = async ({ request }: ActionFunctionArgs) => {
@@ -122,6 +123,40 @@ export const confirmAction = async ({ request }: ActionFunctionArgs) => {
   } catch (error) {
     if (error instanceof AxiosError) {
       return error.response?.data || { error: "Registration Failed!" };
+    } else {
+      throw error;
+    }
+  }
+};
+
+// Favourite action
+export const favouriteAction = async ({
+  request,
+  params,
+}: ActionFunctionArgs) => {
+  const formData = await request.formData();
+
+  if (!params.productId) {
+    throw new Error("No Product ID provided");
+  }
+
+  const data = {
+    productId: Number(params.productId),
+    favourite: formData.get("favourite") === "true",
+  };
+  try {
+    const response = await api.patch("users/products/toggle-favourite", data);
+    if (response.status !== 200) {
+      return { error: response.data || "Setting Favourite Failed!" };
+    }
+    // to change ui or call api in that page
+    await queryClient.invalidateQueries({
+      queryKey: ["products", "detail", params.productId],
+    });
+    return null;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      return error.response?.data || { error: "Setting Favourite Failed!" };
     } else {
       throw error;
     }

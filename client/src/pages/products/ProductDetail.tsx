@@ -1,4 +1,4 @@
-import { Link, useLoaderData, useNavigate } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
 import Autoplay from "embla-carousel-autoplay";
 
 // Local imports
@@ -26,6 +26,7 @@ import AddToCardForm from "@/components/products/AddToCardForm";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { oneProductQuery, productQuery } from "@/api/query";
 import type { Image, Product } from "@/types/type";
+import { productInfiniteLoader } from "../../router/loader/index";
 
 const imgUrl = import.meta.env.VITE_IMG_URL;
 
@@ -92,6 +93,7 @@ const ProductDetail = () => {
             <AddToFavorite
               productId={String(productDetail.product?.id)}
               rating={Number(productDetail.product?.rating)}
+              isFavourite={productDetail.product.users.length === 1}
             />
           </div>
           <AddToCardForm
