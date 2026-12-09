@@ -162,3 +162,80 @@ export const favouriteAction = async ({
     }
   }
 };
+
+// Reset action
+export const resetAction = async ({ request }: ActionFunctionArgs) => {
+  const authStore = useAuthStore.getState();
+  const formData = await request.formData();
+  const credentials = Object.fromEntries(formData);
+
+  try {
+    const response = await authApi.post("forget-password", credentials);
+    if (response.status !== 200) {
+      return { error: response.data || "Sending OTP Failed!" };
+    }
+
+    authStore.setAuth(response.data.phone, response.data.token, Status.verify);
+    return redirect("/reset/verify");
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      return error.response?.data || { error: "Sending OTP Failed!" };
+    } else {
+      throw error;
+    }
+  }
+};
+
+// Verify otp action
+export const verifyAction = async ({ request }: ActionFunctionArgs) => {
+  const authStore = useAuthStore.getState();
+  const formData = await request.formData();
+  const credentials = {
+    phone: authStore.phone,
+    otp: formData.get("otp"),
+    token: authStore.token,
+  };
+  try {
+    const response = await authApi.post("verify", credentials);
+    if (response.status !== 200) {
+      return { error: response.data || "Verify OTP Failed!" };
+    }
+
+    authStore.setAuth(response.data.phone, response.data.token, Status.reset);
+
+    return redirect("/reset/new-password");
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      return error.response?.data || { error: "Verifying OTP Failed!" };
+    } else {
+      throw error;
+    }
+  }
+};
+
+// New password action
+
+export const newPasswordAction = async ({ request }: ActionFunctionArgs) => {
+  const authStore = useAuthStore.getState();
+  const formData = await request.formData();
+  const credentials = {
+    phone: authStore.phone,
+    password: formData.get("password"),
+    token: authStore.token,
+  };
+  try {
+    const response = await authApi.post("reset-password", credentials);
+    if (response.status !== 200) {
+      return { error: response.data || "Resetting Failed!" };
+    }
+
+    authStore.clearAuth();
+    return redirect("/");
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      return error.response?.data || { error: "Resetting Failed!" };
+    } else {
+      throw error;
+    }
+  }
+};

@@ -34,21 +34,29 @@ import {
   confirmLoader,
   homeLoader,
   loginLoader,
+  newPasswordLoader,
   otpLoader,
   postLoader,
   productInfiniteLoader,
   productLoader,
+  verifyLoader,
 } from "./router/loader";
 import {
   confirmAction,
   // favouriteAction,
   loginAction,
   logoutAction,
+  newPasswordAction,
   otpAction,
   registerAction,
+  resetAction,
+  verifyAction,
 } from "./router/action";
 import Otp from "./pages/auth/Otp";
 import ConfirmPassword from "./pages/auth/ConfirmPassword";
+import ResetPassword from "./pages/auth/ResetPassword";
+import VerifyOtp from "./pages/auth/VerifyOtp";
+import NewPassword from "./pages/auth/NewPassword";
 
 const SuspenseFallback = () => <div className="text-center">Loading...</div>;
 export const router = createBrowserRouter([
@@ -153,4 +161,23 @@ export const router = createBrowserRouter([
     action: loginAction,
   },
   { path: "/logout", action: logoutAction, loader: () => redirect("/") },
+  {
+    path: "/reset",
+    Component: AuthRootLayout,
+    children: [
+      { index: true, Component: ResetPassword, action: resetAction },
+      {
+        path: "verify",
+        Component: VerifyOtp,
+        loader: verifyLoader,
+        action: verifyAction,
+      },
+      {
+        path: "new-password",
+        Component: NewPassword,
+        loader: newPasswordLoader,
+        action: newPasswordAction,
+      },
+    ],
+  },
 ]);

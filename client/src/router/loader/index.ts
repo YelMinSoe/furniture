@@ -1,4 +1,4 @@
-import api, { authApi } from "@/api";
+import { authApi } from "@/api";
 import useAuthStore, { Status } from "@/store/authStore";
 import { redirect, type LoaderFunctionArgs } from "react-router";
 
@@ -101,4 +101,24 @@ export const productLoader = async ({ params }: LoaderFunctionArgs) => {
   await queryClient.query(productQuery("?limit=4"));
   await queryClient.query(oneProductQuery(Number(params.productId)));
   return { productId: params.productId };
+};
+
+// Verify otp loader
+export const verifyLoader = async () => {
+  const authStore = useAuthStore.getState();
+
+  if (authStore.status !== Status.verify) {
+    return redirect("/reset");
+  }
+  return null;
+};
+
+// New password loader
+export const newPasswordLoader = async () => {
+  const authStore = useAuthStore.getState();
+
+  if (authStore.status !== Status.reset) {
+    return redirect("/reset");
+  }
+  return null;
 };

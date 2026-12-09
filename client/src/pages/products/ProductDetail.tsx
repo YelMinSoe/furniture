@@ -48,7 +48,7 @@ const ProductDetail = () => {
       name: productDetail.product?.name,
       price: productDetail.product?.price,
       image: productDetail.product?.images[0].path,
-      quantity: 1,
+      quantity,
     });
   };
   return (
