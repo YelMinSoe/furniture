@@ -27,6 +27,7 @@ import AddToCardForm from "@/components/products/AddToCardForm";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { oneProductQuery, productQuery } from "@/api/query";
 import type { Image, Product } from "@/types/type";
+import { useCartStore } from "@/store/cartStore";
 // import { productInfiniteLoader } from "../../router/loader/index";
 
 const imgUrl = import.meta.env.VITE_IMG_URL;
@@ -38,7 +39,18 @@ const ProductDetail = () => {
   const { productId } = useLoaderData();
   const { data: productData } = useSuspenseQuery(productQuery("?limit=4"));
   const { data: productDetail } = useSuspenseQuery(oneProductQuery(productId));
+  const { addItem } = useCartStore();
 
+  // Handle  cart
+  const handleCart = (quantity: number) => {
+    addItem({
+      id: productDetail.product?.id,
+      name: productDetail.product?.name,
+      price: productDetail.product?.price,
+      image: productDetail.product?.images[0].path,
+      quantity: 1,
+    });
+  };
   return (
     <div className="container mx-auto px-4 md:px-0">
       <Button className="mt-8" variant="outline" onClick={() => navigate(-1)}>
@@ -99,6 +111,8 @@ const ProductDetail = () => {
           </div>
           <AddToCardForm
             canBuy={productDetail.product?.status === "ACTIVE" ? true : false}
+            onHandleCart={handleCart}
+            idInCart={productDetail.product?.id}
           />
           <Separator className="my-5" />
           <Accordion
