@@ -21,12 +21,13 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { formatPrice } from "@/lib/utils";
 import Rating from "@/components/products/Rating";
-import AddToFavorite from "@/components/products/AddToFavorite";
+// import AddToFavorite from "@/components/products/AddToFavorite";
+import AddToFavorite from "@/components/products/TanstackOptimistic";
 import AddToCardForm from "@/components/products/AddToCardForm";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { oneProductQuery, productQuery } from "@/api/query";
 import type { Image, Product } from "@/types/type";
-import { productInfiniteLoader } from "../../router/loader/index";
+// import { productInfiniteLoader } from "../../router/loader/index";
 
 const imgUrl = import.meta.env.VITE_IMG_URL;
 
