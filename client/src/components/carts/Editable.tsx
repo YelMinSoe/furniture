@@ -1,39 +1,61 @@
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
-import z from "zod"
-import { toast } from "sonner"
-import { Button } from "../ui/button"
-import { Icons } from "../icons"
+/* eslint-disable react-hooks/incompatible-library */
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import z from "zod";
+import { toast } from "sonner";
+import { Button } from "../ui/button";
+import { Icons } from "../icons";
 
 // Local imports
 
 // zod
 const quantitySchema = z.object({
   quantity: z
-    .number()
+    .string()
     .min(1, "Must not be empty")
-    .max(4, "Too Many! Is it real?"),
-})
+    .max(4, "Too Many! Is it real?")
+    .regex(/^\d+$/, "Must be a number"),
+});
 // types
+interface EditableProps {
+  quantity: number;
+  onUpdate: (quantity: number) => void;
+  onDelete: () => void;
+}
 
-const Editable = () => {
+const Editable = ({ quantity, onUpdate, onDelete }: EditableProps) => {
   const {
     register,
     handleSubmit,
     formState: { errors },
+    setValue,
+    watch,
   } = useForm<z.infer<typeof quantitySchema>>({
     resolver: zodResolver(quantitySchema),
     defaultValues: {
-      quantity: 1,
+      quantity: quantity.toString(),
     },
-  })
-  const onSubmit = (values: z.infer<typeof quantitySchema>) => {
-    toast.success("Added to cart")
-  }
+  });
+  // const onSubmit = (values: z.infer<typeof quantitySchema>) => {
+  //   toast.success("Added to cart");
+  // };
+  const currentQuantity = Number(watch("quantity"));
+  // decrease
+  const handleDecrease = () => {
+    const newQuantity = Math.max(currentQuantity - 1, 0); // Mininum limit 0;
+    setValue("quantity", newQuantity.toString(), { shouldValidate: true });
+    onUpdate(newQuantity);
+  };
+  // increase
+  const handleIncrease = () => {
+    const newQuantity = Math.min(currentQuantity + 1, 9999); // Mininum limit 0;
+    setValue("quantity", newQuantity.toString(), { shouldValidate: true });
+    onUpdate(newQuantity);
+  };
   return (
     <form
       className="flex w-full justify-between"
-      onSubmit={handleSubmit(onSubmit)}
+      // onSubmit={handleSubmit(onSubmit)}
     >
       {/* Quantity stepper */}
       <div className="flex items-center">
@@ -43,6 +65,8 @@ const Editable = () => {
           className="size-8 shrink-0 cursor-pointer rounded-r-none"
           variant="outline"
           size="icon"
+          onClick={handleDecrease}
+          disabled={currentQuantity === 0}
         >
           <Icons.minus className="size-3" naria-hidden="true" />
           <span className="sr-only">Remove one item</span>
@@ -62,6 +86,8 @@ const Editable = () => {
           aria-label="Increase quantity"
           className="size-8 shrink-0 cursor-pointer rounded-l-none"
           variant="outline"
+          onClick={handleIncrease}
+          disabled={currentQuantity === 9999}
         >
           <Icons.plus className="size-3" aria-hidden="true" />
           <span className="sr-only">Remove one item</span>
@@ -78,12 +104,13 @@ const Editable = () => {
         className="size-8"
         aria-label="Delete cart item"
         variant="outline"
+        onClick={onDelete}
       >
         <Icons.trash className="size-3" aria-hidden="true" />
         <span className="sr-only"></span>
       </Button>
     </form>
-  )
-}
+  );
+};
 
-export default Editable
+export default Editable;

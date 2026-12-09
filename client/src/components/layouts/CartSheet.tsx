@@ -8,20 +8,24 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet"
-import { Button } from "../ui/button"
-import { Icons } from "../icons"
-import { Badge } from "../ui/badge"
-import { cartItems } from "@/data/carts"
-import { Separator } from "../ui/separator"
-import { Link } from "react-router"
-import { ScrollArea } from "../ui/scroll-area"
-import CartItem from "../carts/CartItem"
-import { formatPrice } from "@/lib/utils"
+} from "@/components/ui/sheet";
+import { Button } from "../ui/button";
+import { Icons } from "../icons";
+import { Badge } from "../ui/badge";
+// import { cartItems } from "@/data/carts";
+import { Separator } from "../ui/separator";
+import { Link } from "react-router";
+import { ScrollArea } from "../ui/scroll-area";
+import CartItem from "../carts/CartItem";
+import { formatPrice } from "@/lib/utils";
+import { useCartStore } from "@/store/cartStore";
 
 const CartSheet = () => {
-  const itemCount = 4
-  const amountTotal = 190
+  const itemCount = useCartStore((state) => state.getTotalItems());
+  const amountTotal = useCartStore((state) => state.getTotalPrice());
+  const { carts } = useCartStore();
+  // const itemCount = 4;
+  // const amountTotal = 190;
   return (
     <div>
       <Sheet>
@@ -32,26 +36,30 @@ const CartSheet = () => {
             variant="outline"
             size="icon"
           >
-            <Badge
-              variant="destructive"
-              className="absolute -top-3 -right-2 size-6 justify-center rounded-full bg-red-500 p-2.5 text-white"
-            >
-              {itemCount}
-            </Badge>
+            {itemCount > 0 && (
+              <Badge
+                variant="destructive"
+                className="absolute -top-3 -right-2 size-6 justify-center rounded-full bg-red-500 p-2.5 text-white"
+              >
+                {itemCount}
+              </Badge>
+            )}
             <Icons.cart className="size-4" aria-hidden="true" />
           </Button>
         </SheetTrigger>
         <SheetContent className="px-4 data-[side=right]:w-full">
           <SheetHeader className="mb-2">
-            <SheetTitle>Cart - {itemCount}</SheetTitle>
+            <SheetTitle>
+              Cart {itemCount > 0 ? `- ${itemCount}` : ""}
+            </SheetTitle>
           </SheetHeader>
           <Separator className="my-2" />
 
-          {cartItems.length > 0 ? (
+          {carts.length > 0 ? (
             <>
               <ScrollArea className="my-4 h-[68vh] pb-8">
                 <div className="flex-1">
-                  {cartItems.map((cart) => (
+                  {carts.map((cart) => (
                     <CartItem cart={cart} />
                   ))}
                 </div>
@@ -95,7 +103,7 @@ const CartSheet = () => {
         </SheetContent>
       </Sheet>
     </div>
-  )
-}
+  );
+};
 
-export default CartSheet
+export default CartSheet;

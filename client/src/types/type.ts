@@ -60,13 +60,14 @@ export type Cart = {
   name: string;
   price: number;
   quantity: number;
-  image: {
-    id: string;
-    name: string;
-    url: string;
-  };
-  category: string;
-  subcategory: string;
+  // image: {
+  //   id: string;
+  //   name: string;
+  //   url: string;
+  // };
+  image: string;
+  // category: string;
+  // subcategory: string;
 };
 export type Tag = {
   name: string;
